@@ -52,10 +52,10 @@ export default async function PublicExperiencePage({
   return (
     <Suspense fallback={<Label>Loading</Label>}>
       <div className="relative flex min-h-dvh flex-col overflow-hidden bg-background">
-      {/* Subtle atmospheric glow + hairline grid + noise */}
+      {/* Spectrum atmospheric glow + hairline grid + noise */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-36 left-1/2 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.5_0_0/0.06),transparent_68%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,oklch(1_0_0/0.06),transparent_68%)]"
+        className="bg-spectrum-glow pointer-events-none absolute -top-36 left-1/2 h-[30rem] w-[62rem] -translate-x-1/2 rounded-full blur-3xl opacity-85"
       />
       <div
         aria-hidden="true"
@@ -125,10 +125,10 @@ export default async function PublicExperiencePage({
                   href={`/e/${item.slug}`}
                   aria-current={current ? "page" : undefined}
                   className={cn(
-                    "rounded-full border px-3.5 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+                    "rounded-full border px-4 py-1.5 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
                     current
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-card/80 text-muted-foreground hover:text-foreground"
+                      ? "bg-brand border-transparent text-brand-foreground shadow-xs"
+                      : "border-border bg-card/85 text-muted-foreground hover:border-brand/30 hover:text-foreground"
                   )}
                 >
                   {EXPERIENCE_TYPE_META[item.type].shortLabel}

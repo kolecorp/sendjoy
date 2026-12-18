@@ -29,26 +29,30 @@ const KPIS = [
   {
     label: "Experience Views",
     value: "5,392",
-    note: "Across 4 experiences (30d)",
+    note: "Across 5 experiences (30d)",
     icon: EyeIcon,
+    iconBox: "bg-brand-soft text-brand-soft-foreground ring-1 ring-brand/20",
   },
   {
     label: "Completed Actions",
     value: "1,660",
     note: "Opens, leads, redemptions & orders",
     icon: SparklesIcon,
+    iconBox: "bg-brand-peach/20 text-brand-peach ring-1 ring-brand-peach/30",
   },
   {
     label: "View-to-Action",
     value: "30.8%",
     note: "Actions / unique views",
     icon: AnalyticsUpIcon,
+    iconBox: "bg-brand-violet/15 text-brand-violet ring-1 ring-brand-violet/25 dark:text-purple-300",
   },
   {
     label: "Settled GMV",
     value: "₦3.58M",
     note: "Webhook-confirmed orders",
     icon: ShoppingBag01Icon,
+    iconBox: "bg-joy-emerald/15 text-joy-emerald ring-1 ring-joy-emerald/25",
   },
 ];
 
@@ -120,10 +124,14 @@ export function DashboardView() {
   return (
     <div className="mx-auto w-[92%] space-y-8 py-8 lg:w-[75%]">
       {/* Workspace Header Strip */}
-      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/75 p-6 backdrop-blur-xl sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/85 p-6 shadow-xs backdrop-blur-xl sm:p-8">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-56 w-96 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.5_0_0/0.06),transparent_68%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,oklch(1_0_0/0.06),transparent_68%)]"
+          className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-spectrum-glow pointer-events-none absolute -top-24 right-0 h-56 w-96 rounded-full blur-3xl opacity-80"
         />
         <div
           aria-hidden="true"
@@ -201,11 +209,13 @@ export function DashboardView() {
           {KPIS.map((kpi) => (
             <div
               key={kpi.label}
-              className="rounded-2xl border border-border/80 bg-card p-5 space-y-2"
+              className="space-y-3 rounded-2xl border border-border/80 bg-card p-5 transition-colors hover:border-brand/30"
             >
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span className="font-medium">{kpi.label}</span>
-                <HugeiconsIcon icon={kpi.icon} className="size-4" aria-hidden="true" />
+                <span className={cn("inline-flex size-8 items-center justify-center rounded-xl", kpi.iconBox)}>
+                  <HugeiconsIcon icon={kpi.icon} className="size-4" aria-hidden="true" />
+                </span>
               </div>
               <p className="font-heading text-3xl font-bold tracking-tight text-foreground">
                 {kpi.value}
@@ -239,10 +249,10 @@ export function DashboardView() {
                       onClick={() => setFilterType(type)}
                       aria-pressed={active}
                       className={cn(
-                        "rounded-full border px-3 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+                        "rounded-full border px-3.5 py-1 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
                         active
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-card text-muted-foreground hover:text-foreground"
+                          ? "bg-brand border-transparent text-brand-foreground shadow-xs"
+                          : "border-border bg-card text-muted-foreground hover:border-brand/30 hover:text-foreground"
                       )}
                     >
                       {type === "all"
@@ -259,7 +269,7 @@ export function DashboardView() {
             {visibleExperiences.map((row) => (
               <div
                 key={row.slug}
-                className="flex flex-col justify-between gap-4 rounded-2xl border border-border/80 bg-card p-5 transition-colors hover:border-foreground/20 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-2xl border border-border/80 bg-card p-5 transition-colors hover:border-brand/35 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
@@ -334,16 +344,22 @@ export function DashboardView() {
 
         {/* Right: Redemption Validator + Recent Activity */}
         <aside className="space-y-6 lg:col-span-4">
-          <div className="rounded-2xl border border-border/80 bg-card p-5 space-y-4">
+          <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-card p-5 space-y-4">
+            <div
+              aria-hidden="true"
+              className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-75"
+            />
             <div className="flex items-center justify-between">
               <h2 className="font-heading text-base font-semibold text-foreground">
                 Redeem Voucher Code
               </h2>
-              <HugeiconsIcon
-                icon={QrCodeIcon}
-                className="size-4 text-muted-foreground"
-                aria-hidden="true"
-              />
+              <span className="inline-flex size-8 items-center justify-center rounded-xl bg-brand-soft text-brand-soft-foreground">
+                <HugeiconsIcon
+                  icon={QrCodeIcon}
+                  className="size-4"
+                  aria-hidden="true"
+                />
+              </span>
             </div>
             <p className="text-xs leading-relaxed text-muted-foreground">
               Verify one-time gift entitlements before fulfilment. Duplicate

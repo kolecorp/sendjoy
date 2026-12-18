@@ -40,35 +40,40 @@ const ACCENT_STYLES: Record<
     sealBg: string;
     cta: string;
     coverGlow: string;
+    topBar: string;
   }
 > = {
+  spectrum: {
+    pill: "bg-brand-soft text-brand-soft-foreground border-transparent",
+    sealBg: "bg-brand-gradient text-white",
+    cta: "bg-brand text-brand-foreground shadow-xs hover:bg-brand/90",
+    coverGlow:
+      "bg-[radial-gradient(ellipse_at_top_right,rgb(255_46_147/0.22),transparent_70%)]",
+    topBar: "bg-brand-gradient",
+  },
   obsidian: {
     pill: "bg-secondary text-secondary-foreground border-transparent",
-    sealBg: "bg-primary text-primary-foreground",
-    cta: "bg-primary text-primary-foreground hover:bg-primary/90",
+    sealBg: "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950",
+    cta: "bg-zinc-900 text-white hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200",
     coverGlow:
       "bg-[radial-gradient(ellipse_at_top_right,oklch(0.95_0_0/0.08),transparent_70%)]",
+    topBar: "bg-foreground/30",
   },
-  platinum: {
-    pill: "bg-secondary text-secondary-foreground border-transparent",
-    sealBg: "bg-foreground text-background",
-    cta: "bg-primary text-primary-foreground hover:bg-primary/90",
+  sunset: {
+    pill: "bg-brand-peach/20 text-foreground border-transparent",
+    sealBg: "bg-brand-peach text-zinc-950",
+    cta: "bg-brand-peach text-zinc-950 hover:bg-brand-peach/90",
     coverGlow:
-      "bg-[radial-gradient(ellipse_at_top_right,oklch(0.85_0_0/0.10),transparent_70%)]",
+      "bg-[radial-gradient(ellipse_at_top_right,rgb(255_157_87/0.24),transparent_70%)]",
+    topBar: "bg-brand-peach",
   },
-  sage: {
-    pill: "bg-secondary text-secondary-foreground border-transparent",
-    sealBg: "bg-primary text-primary-foreground",
-    cta: "bg-primary text-primary-foreground hover:bg-primary/90",
+  orchid: {
+    pill: "bg-brand-violet/15 text-brand-violet border-transparent dark:text-purple-200",
+    sealBg: "bg-[#7b22ce] text-white",
+    cta: "bg-[#7b22ce] text-white hover:bg-[#6d1cb9]",
     coverGlow:
-      "bg-[radial-gradient(ellipse_at_top_right,oklch(0.75_0.04_155/0.10),transparent_70%)]",
-  },
-  sand: {
-    pill: "bg-secondary text-secondary-foreground border-transparent",
-    sealBg: "bg-primary text-primary-foreground",
-    cta: "bg-primary text-primary-foreground hover:bg-primary/90",
-    coverGlow:
-      "bg-[radial-gradient(ellipse_at_top_right,oklch(0.82_0.025_80/0.12),transparent_70%)]",
+      "bg-[radial-gradient(ellipse_at_top_right,rgb(152_40_245/0.22),transparent_70%)]",
+    topBar: "bg-brand-violet",
   },
 };
 
@@ -95,7 +100,7 @@ export function ExperiencePreview({
   defaultRevealed = false,
   className,
 }: ExperiencePreviewProps) {
-  const accent = ACCENT_STYLES[config.accent];
+  const accent = ACCENT_STYLES[config.accent] ?? ACCENT_STYLES.spectrum;
   const isWide = viewport === "desktop";
   const templateMeta = STUDIO_TEMPLATES.find((t) => t.id === config.templateId);
   const animClass = ANIMATION_CLASS[config.animation];
@@ -201,6 +206,9 @@ export function ExperiencePreview({
         className
       )}
     >
+      {/* Accent Top Hairline */}
+      <div aria-hidden="true" className={cn("h-1 w-full", accent.topBar)} />
+
       {/* Clean Top URL Bar */}
       <div className="flex items-center justify-between gap-3 bg-secondary/45 px-5 py-2.5 text-xs text-muted-foreground">
         <div className="flex min-w-0 items-center gap-2">

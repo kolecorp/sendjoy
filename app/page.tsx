@@ -1,20 +1,13 @@
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  AnalyticsUpIcon,
   ArrowRight01Icon,
   ArrowUpRight01Icon,
   CheckmarkCircle02Icon,
-  GiftIcon,
-  Layers01Icon,
-  Mail01Icon,
   QrCodeIcon,
-  Rocket01Icon,
-  Shield01Icon,
-  ShoppingBag01Icon,
+  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { SiteHeader } from "@/components/sendjoy/site-header";
 import { SiteFooter } from "@/components/sendjoy/site-footer";
@@ -23,27 +16,59 @@ import { HeroShowcase } from "@/components/sendjoy/hero-showcase";
 const ENGINE_STEPS = [
   {
     step: "01",
+    color: "text-[#ff9d57]",
+    dot: "bg-[#ff9d57]",
     title: "Choose the outcome",
     description:
-      "Start from what should happen next: a greeting reveal, a redeemable gift, a lead capture, or a checkout.",
+      "Start from what should happen next: a greeting reveal, a redeemable gift, a lead capture, a drop, or an RSVP.",
   },
   {
     step: "02",
+    color: "text-[#ff5ca8]",
+    dot: "bg-[#ff2e93]",
     title: "Shape it in Studio",
     description:
-      "Refine typography, animations, copy, media, variants, and timing in a calm workspace that autosaves.",
+      "Refine typography, reveal motion, copy, media, variants, and timing in a workspace that autosaves.",
   },
   {
     step: "03",
+    color: "text-[#c48aff]",
+    dot: "bg-[#9828f5]",
     title: "Verify mobile & desktop",
     description:
-      "Preview the exact recipient surface before publishing — crisp on mid-range mobile devices and slow links.",
+      "Inspect the exact recipient surface before publishing — crisp on mid-range phones and slow links.",
   },
   {
     step: "04",
+    color: "text-[#34d399]",
+    dot: "bg-[#109e6b]",
     title: "Publish & measure",
     description:
-      "Distribute via clean URL, scheduled email, WhatsApp share sheet, or print-ready QR and track conversions.",
+      "Share via clean URL, scheduled email, WhatsApp, or print-ready QR and track every verified action.",
+  },
+];
+
+const TRUST_SPECS = [
+  {
+    title: "Server-Verified Fiat Rails",
+    status: "Monnify-ready",
+    statusColor: "text-[#ff73b6]",
+    detail:
+      "Built behind a payment-provider abstraction with signed webhook verification, stock locking, and idempotent order creation.",
+  },
+  {
+    title: "Planned Stablecoin Settlement",
+    status: "Phase 2 roadmap",
+    statusColor: "text-[#c996ff]",
+    detail:
+      "Solana-compatible payment rails are scoped for a subsequent release following custody, compliance, and reconciliation review.",
+  },
+  {
+    title: "Consent & Graceful Degradation",
+    status: "Always-on links",
+    statusColor: "text-[#ffb169]",
+    detail:
+      "Published recipient links stay fast and available even if non-essential analytics are busy. Marketing consent is explicitly logged.",
   },
 ];
 
@@ -51,9 +76,11 @@ const PLANS = [
   {
     name: "Starter",
     price: "Free",
-    cadence: "personal & testing",
+    cadence: "Personal & testing",
+    bestFor: "1-to-1 greetings & early tests",
+    distribution: "Shareable URL + QR card",
     description:
-      "Publish polished one-to-one greetings and simple squeeze pages with zero setup friction.",
+      "Publish polished greetings and focused squeeze pages with zero setup friction.",
     features: [
       "Curated interactive templates",
       "Unique shareable SendJoy URL & QR",
@@ -67,7 +94,9 @@ const PLANS = [
   {
     name: "Creator",
     price: "Early Access",
-    cadence: "hosts & independent sellers",
+    cadence: "Hosts & independent sellers",
+    bestFor: "Gifting, drops, waitlists & salons",
+    distribution: "Scheduled drops + CSV export",
     description:
       "Schedule deliveries, issue digital gift vouchers, export leads, and run single-product offers.",
     features: [
@@ -83,7 +112,9 @@ const PLANS = [
   {
     name: "Business",
     price: "Team Tier",
-    cadence: "brands & organizations",
+    cadence: "Brands & organizations",
+    bestFor: "Bulk campaigns & multi-seat teams",
+    distribution: "Custom domains + CSV merge",
     description:
       "Run bulk personalized campaigns with your brand kit, custom domains, and team permissions.",
     features: [
@@ -104,40 +135,49 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* === HERO: ARCHITECTURAL EDITORIAL + SUBTLE SPOTLIGHT + FILM NOISE === */}
-        <section className="relative overflow-hidden pt-16 pb-16 sm:pt-24 sm:pb-24">
+        {/* === HERO INTRO === */}
+        <section className="relative overflow-hidden pt-12 pb-12 sm:pt-20 sm:pb-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-40 left-1/2 h-[34rem] w-[68rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.5_0_0/0.06),transparent_68%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,oklch(1_0_0/0.07),transparent_68%)]"
+            className="bg-spectrum-glow pointer-events-none absolute -top-36 left-1/2 h-[30rem] w-[72rem] -translate-x-1/2 rounded-full blur-3xl opacity-70 dark:opacity-95"
           />
           <div
             aria-hidden="true"
-            className="bg-grid-hairline pointer-events-none absolute inset-x-0 top-0 h-[36rem] [mask-image:radial-gradient(ellipse_75%_70%_at_50%_15%,#000_25%,transparent_80%)]"
+            className="bg-grid-hairline pointer-events-none absolute inset-x-0 top-0 h-[32rem] [mask-image:radial-gradient(ellipse_75%_70%_at_50%_15%,#000_25%,transparent_80%)]"
           />
           <div
             aria-hidden="true"
-            className="bg-noise pointer-events-none absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
+            className="bg-noise pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.09] dark:mix-blend-overlay"
           />
 
           <div className="relative z-10 mx-auto w-[92%] text-center lg:w-[75%]">
-            <h1 className="mx-auto max-w-4xl font-heading text-[clamp(2.9rem,1.45rem+4.8vw,5.25rem)] leading-[1.01] font-bold tracking-[-0.036em] text-foreground">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-card/85 px-3.5 py-1.5 text-xs font-medium text-foreground shadow-xs backdrop-blur-md">
+              <span
+                aria-hidden="true"
+                className="bg-brand-gradient inline-block size-2 rounded-full"
+              />
+              <span>One Creation Engine · Five Interactive Outcomes</span>
+            </div>
+
+            <h1 className="mx-auto max-w-4xl font-heading text-[clamp(2.65rem,1.45rem+4.5vw,5.15rem)] leading-[1.02] font-bold tracking-[-0.036em] text-foreground">
               Make a single link{" "}
-              <span className="text-muted-foreground">feel unforgettable.</span>
+              <span className="text-brand-gradient">feel unforgettable.</span>
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               Build interactive greetings, redeemable gifts, lead-capture squeeze
-              pages, and instant-commerce offers — in one calm studio.
+              pages, flash-sale drops, and event RSVPs — in one calm studio.
             </p>
 
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href="/studio"
                 className={cn(
-                  buttonVariants({ variant: "default", size: "xl" }),
-                  "shadow-xs"
+                  buttonVariants({ variant: "brand", size: "xl" }),
+                  "px-7"
                 )}
               >
+                <HugeiconsIcon icon={SparklesIcon} className="size-4" aria-hidden="true" />
                 <span>Open Studio</span>
                 <HugeiconsIcon
                   icon={ArrowRight01Icon}
@@ -153,271 +193,335 @@ export default function HomePage() {
                 )}
               >
                 <span>Open Live Experience</span>
+                <HugeiconsIcon
+                  icon={ArrowUpRight01Icon}
+                  className="size-4 text-muted-foreground"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
-          </div>
 
-          <div className="relative z-10 mx-auto mt-14 w-[92%] sm:mt-18 lg:w-[75%]">
-            <HeroShowcase />
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
+              <span className="inline-flex items-center gap-1.5">
+                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5 text-brand" aria-hidden="true" />
+                Zero recipient sign-up
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5 text-brand-peach" aria-hidden="true" />
+                QR cards &amp; WhatsApp ready
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-3.5 text-brand-violet" aria-hidden="true" />
+                Live conversion telemetry
+              </span>
+            </div>
           </div>
         </section>
 
-        {/* === ASYMMETRIC ARCHITECTURAL BENTO === */}
+        {/* === FULL-SCREEN-WIDTH INTERACTIVE SHOWCASE === */}
+        <HeroShowcase />
+
+        {/* === ARCHITECTURAL HAIRLINE OUTCOME MATRIX === */}
         <section id="experiences" className="py-16 sm:py-24">
           <div className="mx-auto w-[92%] lg:w-[75%]">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-              <div className="max-w-2xl space-y-3">
-                <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                  One Engine · Five Outcomes
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div className="max-w-2xl space-y-2.5">
+                <p className="font-mono text-xs font-semibold tracking-wider text-brand uppercase">
+                  Capabilities by Outcome
                 </p>
-                <h2 className="font-heading text-[clamp(2rem,1.25rem+2.3vw,3.1rem)] leading-[1.08] font-bold">
-                  Designed around what you want the link to achieve.
+                <h2 className="font-heading text-[clamp(2rem,1.25rem+2.3vw,3rem)] leading-[1.08] font-bold">
+                  Every link is purpose-built for the action it needs next.
                 </h2>
               </div>
               <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-                No maze of disconnected tools. Pick the outcome and SendJoy
-                reveals only the controls that matter.
+                Instead of bloated page builders, each SendJoy outcome ships
+                with the exact validation, motion, and verification flow required.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-9 lg:col-span-7">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-foreground/[0.03] blur-3xl dark:bg-white/[0.05]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="bg-noise pointer-events-none absolute inset-0 opacity-[0.02] dark:opacity-[0.035]"
-                />
-
-                <div className="relative z-10 space-y-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-secondary text-foreground">
-                      <HugeiconsIcon icon={Mail01Icon} className="size-5" aria-hidden="true" />
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-12">
+              {/* 01 · Greeting Studio */}
+              <article className="flex flex-col justify-between bg-card p-7 sm:p-9 lg:col-span-7">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-[0.72rem] font-semibold tracking-wider text-brand uppercase">
+                      01 · Greeting &amp; Reveal
                     </span>
-                    <Badge variant="outline">Personal &amp; Corporate</Badge>
+                    <span className="font-mono text-[0.7rem] text-muted-foreground">
+                      1-to-1 or CSV merge
+                    </span>
                   </div>
 
-                  <div className="space-y-2.5">
-                    <h3 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
+                  <div className="space-y-2">
+                    <h3 className="font-heading text-2xl font-bold tracking-tight">
                       Greeting Studio
                     </h3>
-                    <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      Craft seasonal greetings, milestones, and company-wide
-                      appreciation links with animated reveals, voice notes,
-                      photos, countdowns, and merge fields.
+                    <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                      Seasonal notes, milestones, and client appreciation links
+                      with staged reveal motion, secret notes, voice clips, and
+                      scheduled timezone delivery.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
-                    {["Animation library", "Voice & video clips", "Personalization tokens"].map(
-                      (pill) => (
-                        <div
-                          key={pill}
-                          className="rounded-xl bg-secondary/60 px-3 py-2 text-xs font-medium text-foreground"
-                        >
-                          {pill}
-                        </div>
-                      )
-                    )}
+                  {/* Miniature workflow strip */}
+                  <div className="pt-2">
+                    <div className="grid grid-cols-3 divide-x divide-border rounded-xl border border-border/80 bg-secondary/35 text-xs">
+                      <div className="px-3.5 py-2.5">
+                        <p className="font-mono text-[0.65rem] text-muted-foreground uppercase">
+                          Step 1
+                        </p>
+                        <p className="mt-0.5 font-medium text-foreground">
+                          Sealed Card
+                        </p>
+                      </div>
+                      <div className="px-3.5 py-2.5">
+                        <p className="font-mono text-[0.65rem] text-brand uppercase">
+                          Step 2
+                        </p>
+                        <p className="mt-0.5 font-medium text-foreground">
+                          Envelope Reveal
+                        </p>
+                      </div>
+                      <div className="px-3.5 py-2.5">
+                        <p className="font-mono text-[0.65rem] text-muted-foreground uppercase">
+                          Step 3
+                        </p>
+                        <p className="mt-0.5 font-medium text-foreground">
+                          Reply &amp; Secret Note
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-8 flex items-center justify-between border-t border-border/70 pt-5">
+                <footer className="mt-8 flex items-center justify-between pt-2">
                   <Link
                     href="/studio?type=greeting"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-opacity hover:opacity-75"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <span>Open Greeting Studio</span>
                     <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden="true" />
                   </Link>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    1-to-1 or CSV bulk
-                  </span>
-                </div>
-              </div>
+                  <Link
+                    href="/e/holiday-spark"
+                    className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    /e/holiday-spark
+                  </Link>
+                </footer>
+              </article>
 
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-9 lg:col-span-5">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-secondary text-foreground">
-                      <HugeiconsIcon icon={GiftIcon} className="size-5" aria-hidden="true" />
+              {/* 02 · Digital Gifting */}
+              <article className="flex flex-col justify-between bg-card p-7 sm:p-9 lg:col-span-5">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-[0.72rem] font-semibold tracking-wider text-brand-peach uppercase">
+                      02 · Digital Gift
                     </span>
-                    <Badge variant="outline">Vouchers &amp; QR</Badge>
+                    <span className="font-mono text-[0.7rem] text-muted-foreground">
+                      Single-use QR
+                    </span>
                   </div>
 
                   <div className="space-y-2">
                     <h3 className="font-heading text-2xl font-bold tracking-tight">
-                      Digital Gifting
+                      Digital Gifting &amp; Vouchers
                     </h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      Send fixed-value gift cards with unguessable redemption
-                      codes, QR validation, scheduled drops, and single-use
-                      protection.
+                      Issue fixed-value gift entitlements with unguessable
+                      codes and merchant QR validation that blocks duplicate
+                      redemptions automatically.
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between rounded-2xl bg-secondary/50 px-4 py-3">
-                    <div>
-                      <p className="font-mono text-[0.65rem] text-muted-foreground uppercase">
-                        Sample Voucher
-                      </p>
-                      <p className="font-mono text-sm font-semibold text-foreground">
-                        SJ-849K-29VQ
-                      </p>
+                  {/* Miniature perforated voucher stub */}
+                  <div className="pt-2">
+                    <div className="flex items-center justify-between rounded-xl border border-dashed border-brand-peach/55 bg-brand-peach/10 px-4 py-3">
+                      <div className="space-y-0.5">
+                        <p className="font-mono text-[0.65rem] text-muted-foreground uppercase">
+                          Voucher Entitlement
+                        </p>
+                        <p className="font-mono text-sm font-semibold tracking-wide text-foreground">
+                          SJ-849K-29VQ
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2.5">
+                        <span className="font-heading text-base font-bold text-foreground">
+                          ₦25,000
+                        </span>
+                        <HugeiconsIcon
+                          icon={QrCodeIcon}
+                          className="size-4 text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                      </div>
                     </div>
-                    <Badge variant="secondary">₦25,000</Badge>
                   </div>
                 </div>
 
-                <div className="mt-8 border-t border-border/70 pt-5">
+                <footer className="mt-8 flex items-center justify-between pt-2">
                   <Link
                     href="/studio?type=gift"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-opacity hover:opacity-75"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <span>Create a Digital Gift</span>
                     <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden="true" />
                   </Link>
-                </div>
-              </div>
+                  <Link
+                    href="/e/atelier-gift-voucher"
+                    className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    Demo
+                  </Link>
+                </footer>
+              </article>
 
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-9 lg:col-span-5">
-                <div className="space-y-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-secondary text-foreground">
-                      <HugeiconsIcon icon={Rocket01Icon} className="size-5" aria-hidden="true" />
-                    </span>
-                    <Badge variant="outline">Lead Capture</Badge>
-                  </div>
-
+              {/* 03 · Squeeze Pages */}
+              <article className="flex flex-col justify-between bg-card p-7 sm:p-8 lg:col-span-4">
+                <div className="space-y-4">
+                  <span className="block font-mono text-[0.72rem] font-semibold tracking-wider text-brand-violet uppercase dark:text-purple-300">
+                    03 · Squeeze &amp; Lead Page
+                  </span>
                   <div className="space-y-2">
-                    <h3 className="font-heading text-2xl font-bold tracking-tight">
-                      Squeeze Pages
+                    <h3 className="font-heading text-xl font-bold tracking-tight">
+                      Waitlists &amp; Lead Capture
                     </h3>
                     <p className="text-sm leading-relaxed text-muted-foreground">
-                      Publish focused waitlist, registration, and newsletter
-                      pages with validated fields, consent capture, UTM
-                      attribution, and CSV export.
+                      Focused opt-in pages with validated email/phone fields,
+                      explicit consent logging, gated downloads, and instant CSV
+                      export.
                     </p>
                   </div>
-
-                  <div className="flex items-center justify-between rounded-2xl bg-secondary/50 px-4 py-3 font-mono text-xs">
-                    <span className="text-muted-foreground">Avg. form conversion</span>
-                    <span className="font-semibold text-foreground">20.2%</span>
+                  <div className="flex items-center justify-between rounded-xl border border-border/80 bg-secondary/35 px-3.5 py-2.5 font-mono text-xs">
+                    <span className="text-muted-foreground">Opt-in consent</span>
+                    <span className="font-semibold text-brand-violet dark:text-purple-300">
+                      20.2% conv.
+                    </span>
                   </div>
                 </div>
 
-                <div className="mt-8 border-t border-border/70 pt-5">
+                <footer className="mt-7 pt-2">
                   <Link
                     href="/studio?type=squeeze"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-opacity hover:opacity-75"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <span>Build Squeeze Page</span>
                     <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden="true" />
                   </Link>
-                </div>
-              </div>
+                </footer>
+              </article>
 
-              <div className="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card p-7 sm:p-9 lg:col-span-7">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-20 -bottom-24 size-72 rounded-full bg-foreground/[0.03] blur-3xl dark:bg-white/[0.05]"
-                />
-
-                <div className="relative z-10 space-y-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex size-10 items-center justify-center rounded-2xl bg-secondary text-foreground">
-                      <HugeiconsIcon
-                        icon={ShoppingBag01Icon}
-                        className="size-5"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <Badge variant="outline">Instant Commerce</Badge>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    <h3 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">
-                      Flash Sales &amp; Bonanza Offers
+              {/* 04 · Flash Sales & Drops */}
+              <article className="flex flex-col justify-between bg-card p-7 sm:p-8 lg:col-span-4">
+                <div className="space-y-4">
+                  <span className="block font-mono text-[0.72rem] font-semibold tracking-wider text-joy-emerald uppercase">
+                    04 · Instant Commerce
+                  </span>
+                  <div className="space-y-2">
+                    <h3 className="font-heading text-xl font-bold tracking-tight">
+                      Flash Sales &amp; Bonanzas
                     </h3>
-                    <p className="max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-                      Turn a shareable link into a focused product drop with
-                      variants, countdown timers, server-side stock checks,
-                      transparent seller disclosures, and verified checkout.
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      Single-product drops with edition selectors, coupon codes,
+                      countdown windows, seller refund disclosures, and stock
+                      guards.
                     </p>
                   </div>
-
-                  <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
-                    {["Idempotent orders", "Server stock guard", "Clear refund terms"].map(
-                      (pill) => (
-                        <div
-                          key={pill}
-                          className="rounded-xl bg-secondary/60 px-3 py-2 text-xs font-medium text-foreground"
-                        >
-                          {pill}
-                        </div>
-                      )
-                    )}
+                  <div className="flex items-center justify-between rounded-xl border border-border/80 bg-secondary/35 px-3.5 py-2.5 font-mono text-xs">
+                    <span className="text-foreground font-semibold">₦38,500</span>
+                    <span className="text-joy-emerald font-medium">7 left · Verified</span>
                   </div>
                 </div>
 
-                <div className="relative z-10 mt-8 flex items-center justify-between border-t border-border/70 pt-5">
+                <footer className="mt-7 pt-2">
                   <Link
                     href="/studio?type=bonanza"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-opacity hover:opacity-75"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     <span>Launch a Flash Offer</span>
                     <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden="true" />
                   </Link>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    Monnify-ready abstraction
+                </footer>
+              </article>
+
+              {/* 05 · Invitations & RSVP */}
+              <article className="flex flex-col justify-between bg-card p-7 sm:p-8 lg:col-span-4">
+                <div className="space-y-4">
+                  <span className="block font-mono text-[0.72rem] font-semibold tracking-wider text-brand uppercase">
+                    05 · Events &amp; Passes
                   </span>
+                  <div className="space-y-2">
+                    <h3 className="font-heading text-xl font-bold tracking-tight">
+                      Invitations &amp; RSVP
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      Private salons, product launches, and dinners with party
+                      size limits and immediate QR entry passes issued on
+                      confirmation.
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between rounded-xl border border-border/80 bg-secondary/35 px-3.5 py-2.5 font-mono text-xs">
+                    <span className="text-muted-foreground">Dec 21 · 6:30 PM</span>
+                    <span className="font-semibold text-brand">SJ-RSVP-402</span>
+                  </div>
                 </div>
-              </div>
+
+                <footer className="mt-7 pt-2">
+                  <Link
+                    href="/studio?type=event"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    <span>Design Event Invite</span>
+                    <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" aria-hidden="true" />
+                  </Link>
+                </footer>
+              </article>
             </div>
           </div>
         </section>
 
-        {/* === ARCHITECTURAL MONOCHROME DARK ENGINE BAND === */}
-        <section id="trust" className="py-8">
-          <div className="relative mx-auto w-[92%] overflow-hidden rounded-[2.25rem] border border-white/10 bg-[#0d0d0f] px-6 py-16 text-white sm:px-12 sm:py-24 lg:w-[75%]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-32 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,oklch(1_0_0/0.07),transparent_65%)] blur-3xl"
-            />
-            <div
-              aria-hidden="true"
-              className="bg-grid-hairline pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_80%_70%_at_50%_40%,#000_20%,transparent_85%)]"
-            />
-            <div
-              aria-hidden="true"
-              className="bg-noise pointer-events-none absolute inset-0 opacity-[0.045]"
-            />
+        {/* === FULL-BLEED OBSIDIAN WORKFLOW & INFRASTRUCTURE SPEC BAND === */}
+        <section
+          id="trust"
+          className="relative isolate overflow-hidden border-y border-white/10 bg-[#121319] py-16 text-white sm:py-24"
+        >
+          <div
+            aria-hidden="true"
+            className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-85"
+          />
+          <div
+            aria-hidden="true"
+            className="bg-dark-blur pointer-events-none absolute -top-28 left-1/2 h-[30rem] w-[76rem] -translate-x-1/2 rounded-full blur-3xl opacity-80"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-[48rem] rounded-full bg-[radial-gradient(ellipse_at_center,rgb(255_46_147/0.14),transparent_70%)] blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="bg-noise pointer-events-none absolute inset-0 opacity-[0.11] mix-blend-overlay"
+          />
 
-            <div className="relative z-10 space-y-16">
-              <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-                <div className="max-w-2xl space-y-3">
-                  <p className="font-mono text-xs font-medium tracking-wider text-zinc-400 uppercase">
-                    Architecture &amp; Workflow
+          <div className="relative z-10 mx-auto w-[92%] space-y-16 lg:w-[75%]">
+            {/* 4-Step Editorial Pipeline */}
+            <div className="space-y-10">
+              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                <div className="max-w-2xl space-y-2.5">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-[#ff9d57] uppercase">
+                    How SendJoy Works
                   </p>
-                  <h2 className="font-heading text-[clamp(2rem,1.25rem+2.3vw,3.15rem)] leading-[1.08] font-bold text-white">
-                    From idea to verified action in four quiet steps.
+                  <h2 className="font-heading text-[clamp(1.9rem,1.25rem+2.1vw,2.9rem)] leading-[1.08] font-bold text-white">
+                    From draft to verified action in four quiet steps.
                   </h2>
                 </div>
                 <Link
                   href="/studio"
                   className={cn(
-                    buttonVariants({ variant: "outline", size: "lg" }),
-                    "w-fit rounded-full border-white/15 bg-white/5 text-white hover:bg-white/10 hover:text-white"
+                    buttonVariants({ variant: "brand", size: "default" }),
+                    "w-fit rounded-full px-5 font-semibold"
                   )}
                 >
-                  <HugeiconsIcon
-                    icon={AnalyticsUpIcon}
-                    className="size-4 text-zinc-300"
-                    aria-hidden="true"
-                  />
-                  <span>Try the Studio</span>
+                  <span>Open Studio</span>
                   <HugeiconsIcon
                     icon={ArrowUpRight01Icon}
                     className="size-4"
@@ -426,126 +530,151 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 gap-8 border-y border-white/10 py-10 sm:grid-cols-2 lg:grid-cols-4">
+              <ol className="grid grid-cols-1 divide-y divide-white/10 border-y border-white/10 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
                 {ENGINE_STEPS.map((item) => (
-                  <div key={item.step} className="space-y-3">
-                    <span className="inline-block font-mono text-xs font-semibold text-zinc-400">
-                      {item.step}
-                    </span>
-                    <h3 className="font-heading text-lg font-semibold text-white">
+                  <li
+                    key={item.step}
+                    className="space-y-3 py-6 sm:px-5 first:sm:pl-0 last:sm:pr-0"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span
+                        aria-hidden="true"
+                        className={cn("size-2 rounded-full", item.dot)}
+                      />
+                      <span className={cn("font-mono text-xs font-semibold", item.color)}>
+                        Step {item.step}
+                      </span>
+                    </div>
+                    <h3 className="font-heading text-base font-semibold text-white">
                       {item.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-zinc-400">
                       {item.description}
                     </p>
-                  </div>
+                  </li>
                 ))}
+              </ol>
+            </div>
+
+            {/* Infrastructure & Trust Specification */}
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+              <div className="space-y-3 lg:col-span-4">
+                <p className="font-mono text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+                  Reliability &amp; Payments
+                </p>
+                <h3 className="font-heading text-2xl font-bold tracking-tight text-white">
+                  Built for links that convert and settle cleanly.
+                </h3>
+                <p className="text-sm leading-relaxed text-zinc-400">
+                  Every checkout, redemption, and opt-in follows predictable
+                  server-side guarantees with zero lock-in.
+                </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 space-y-2.5">
-                  <HugeiconsIcon
-                    icon={Shield01Icon}
-                    className="size-5 text-zinc-200"
-                    aria-hidden="true"
-                  />
-                  <h3 className="font-heading text-base font-semibold text-white">
-                    Server-Verified Fiat Rails
-                  </h3>
-                  <p className="text-sm leading-relaxed text-zinc-400">
-                    Built behind a payment-provider abstraction (Monnify
-                    candidate) with signed webhooks and idempotent order creation.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 space-y-2.5">
-                  <HugeiconsIcon
-                    icon={Layers01Icon}
-                    className="size-5 text-zinc-200"
-                    aria-hidden="true"
-                  />
-                  <h3 className="font-heading text-base font-semibold text-white">
-                    Planned Stablecoin Support
-                  </h3>
-                  <p className="text-sm leading-relaxed text-zinc-400">
-                    Solana-compatible payment rails are scoped for a later
-                    phase following legal, custody, and reconciliation review.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 space-y-2.5">
-                  <HugeiconsIcon
-                    icon={QrCodeIcon}
-                    className="size-5 text-zinc-200"
-                    aria-hidden="true"
-                  />
-                  <h3 className="font-heading text-base font-semibold text-white">
-                    Consent &amp; Graceful Degradation
-                  </h3>
-                  <p className="text-sm leading-relaxed text-zinc-400">
-                    Published links stay fast and available even if non-essential
-                    analytics are busy. Marketing consent is explicitly logged.
-                  </p>
-                </div>
+              <div className="divide-y divide-white/10 border-y border-white/10 lg:col-span-8">
+                {TRUST_SPECS.map((spec) => (
+                  <div
+                    key={spec.title}
+                    className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  >
+                    <div className="space-y-1 sm:col-span-5">
+                      <h4 className="font-heading text-base font-semibold text-white">
+                        {spec.title}
+                      </h4>
+                      <p className={cn("font-mono text-xs font-medium", spec.statusColor)}>
+                        {spec.status}
+                      </p>
+                    </div>
+                    <p className="text-sm leading-relaxed text-zinc-300/85 sm:col-span-7">
+                      {spec.detail}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
-        {/* === PRICING === */}
-        <section id="pricing" className="py-20 sm:py-28">
+        {/* === ARCHITECTURAL PRICING MATRIX === */}
+        <section id="pricing" className="py-16 sm:py-24">
           <div className="mx-auto w-[92%] lg:w-[75%]">
-            <div className="mx-auto max-w-2xl text-center space-y-3">
-              <p className="font-mono text-xs font-medium tracking-wider text-muted-foreground uppercase">
-                Packaging Preview
-              </p>
-              <h2 className="font-heading text-[clamp(2rem,1.25rem+2.2vw,3rem)] leading-[1.08] font-bold">
-                Start free. Scale when campaigns grow.
-              </h2>
-              <p className="text-base text-muted-foreground">
-                Every creator can test the core engine immediately. Final tier
-                limits adjust alongside payment and delivery telemetry.
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div className="max-w-2xl space-y-2.5">
+                <p className="font-mono text-xs font-semibold tracking-wider text-brand uppercase">
+                  Plans &amp; Packaging
+                </p>
+                <h2 className="font-heading text-[clamp(2rem,1.25rem+2.2vw,3rem)] leading-[1.08] font-bold">
+                  Start free. Scale when campaigns grow.
+                </h2>
+              </div>
+              <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Test the full Studio immediately. Tier limits scale alongside
+                delivery volume and payment telemetry.
               </p>
             </div>
 
-            <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-3">
               {PLANS.map((plan) => (
-                <div
+                <article
                   key={plan.name}
                   className={cn(
-                    "relative flex flex-col justify-between overflow-hidden rounded-3xl border bg-card p-7 sm:p-8",
+                    "relative flex flex-col justify-between p-7 sm:p-8",
                     plan.featured
-                      ? "border-foreground/30 shadow-sm"
-                      : "border-border"
+                      ? "bg-card shadow-[inset_0_2px_0_0_var(--brand)]"
+                      : "bg-card"
                   )}
                 >
-                  <div className="relative z-10 space-y-5">
-                    <div className="flex items-center justify-between">
-                      <span className="font-heading text-lg font-semibold text-foreground">
-                        {plan.name}
-                      </span>
-                      {plan.featured && <Badge variant="default">Recommended</Badge>}
+                  <div className="space-y-6">
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-heading text-lg font-semibold text-foreground">
+                          {plan.name}
+                        </h3>
+                        {plan.featured && (
+                          <span className="font-mono text-[0.7rem] font-semibold text-brand uppercase">
+                            Most Popular
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-baseline gap-2.5">
+                        <span className="font-heading text-3xl font-bold text-foreground">
+                          {plan.price}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          {plan.cadence}
+                        </span>
+                      </div>
+
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {plan.description}
+                      </p>
                     </div>
 
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-heading text-3xl font-bold text-foreground">
-                        {plan.price}
-                      </span>
-                      <span className="text-xs text-muted-foreground">
-                        {plan.cadence}
-                      </span>
-                    </div>
+                    <dl className="space-y-2 border-y border-border/70 py-4 text-xs">
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="text-muted-foreground">Best for</dt>
+                        <dd className="text-right font-medium text-foreground">
+                          {plan.bestFor}
+                        </dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-3">
+                        <dt className="text-muted-foreground">Delivery</dt>
+                        <dd className="text-right font-mono text-[0.72rem] text-foreground">
+                          {plan.distribution}
+                        </dd>
+                      </div>
+                    </dl>
 
-                    <p className="text-sm leading-relaxed text-muted-foreground">
-                      {plan.description}
-                    </p>
-
-                    <ul className="space-y-3 border-t border-border/70 pt-5 text-sm text-foreground/90">
+                    <ul className="space-y-2.5 text-sm text-foreground/90">
                       {plan.features.map((feat) => (
                         <li key={feat} className="flex items-start gap-2.5">
                           <HugeiconsIcon
                             icon={CheckmarkCircle02Icon}
-                            className="mt-0.5 size-4 shrink-0 text-foreground"
+                            className={cn(
+                              "mt-0.5 size-4 shrink-0",
+                              plan.featured ? "text-brand" : "text-muted-foreground"
+                            )}
                             aria-hidden="true"
                           />
                           <span>{feat}</span>
@@ -554,12 +683,12 @@ export default function HomePage() {
                     </ul>
                   </div>
 
-                  <div className="relative z-10 mt-8">
+                  <div className="mt-8 pt-2">
                     <Link
                       href={plan.href}
                       className={cn(
                         buttonVariants({
-                          variant: plan.featured ? "default" : "outline",
+                          variant: plan.featured ? "brand" : "outline",
                           size: "lg",
                         }),
                         "w-full rounded-full font-semibold"
@@ -573,53 +702,81 @@ export default function HomePage() {
                       />
                     </Link>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* === CLOSING HORIZON CTA === */}
-        <section className="relative overflow-hidden border-t border-border/70 py-20 sm:py-24">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 left-1/2 h-80 w-[56rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.5_0_0/0.05),transparent_68%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,oklch(1_0_0/0.06),transparent_68%)]"
-          />
-          <div
-            aria-hidden="true"
-            className="bg-noise pointer-events-none absolute inset-0 opacity-[0.025] dark:opacity-[0.04]"
-          />
+        {/* === EDITORIAL SPLIT CLOSING CTA === */}
+        <section className="pb-20 sm:pb-24">
+          <div className="mx-auto w-[92%] lg:w-[75%]">
+            <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-8 sm:p-12">
+              <div
+                aria-hidden="true"
+                className="bg-brand-gradient pointer-events-none absolute inset-y-0 left-0 w-1"
+              />
 
-          <div className="relative z-10 mx-auto w-[92%] max-w-3xl text-center lg:w-[75%]">
-            <h2 className="font-heading text-[clamp(2rem,1.3rem+2.2vw,3.1rem)] leading-[1.08] font-bold">
-              Ready to create something worth opening?
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-muted-foreground">
-              Jump into the interactive Studio, customize your first experience,
-              and preview both mobile and desktop layouts live.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-              <Link
-                href="/studio"
-                className={cn(
-                  buttonVariants({ variant: "default", size: "xl" })
-                )}
-              >
-                <span>Open Studio</span>
-                <HugeiconsIcon
-                  icon={ArrowRight01Icon}
-                  className="size-4"
-                  aria-hidden="true"
-                />
-              </Link>
-              <Link
-                href="/signin"
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "xl" })
-                )}
-              >
-                <span>Sign In to Workspace</span>
-              </Link>
+              <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+                <div className="max-w-xl space-y-2.5">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-brand uppercase">
+                    Ready to launch
+                  </p>
+                  <h2 className="font-heading text-[clamp(1.75rem,1.25rem+1.8vw,2.6rem)] leading-[1.1] font-bold">
+                    Create something worth opening today.
+                  </h2>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    Open the Studio, choose an outcome, and preview your mobile
+                    and desktop recipient link live.
+                  </p>
+                </div>
+
+                <div className="flex flex-col items-start gap-4 lg:items-end">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href="/studio"
+                      className={cn(
+                        buttonVariants({ variant: "brand", size: "xl" }),
+                        "px-7"
+                      )}
+                    >
+                      <span>Open Studio</span>
+                      <HugeiconsIcon
+                        icon={ArrowRight01Icon}
+                        className="size-4"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                    <Link
+                      href="/signin"
+                      className={cn(
+                        buttonVariants({ variant: "outline", size: "xl" })
+                      )}
+                    >
+                      <span>Sign In</span>
+                    </Link>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                    <span>Jump straight to:</span>
+                    {[
+                      { label: "Greeting", href: "/studio?type=greeting" },
+                      { label: "Gift", href: "/studio?type=gift" },
+                      { label: "Squeeze", href: "/studio?type=squeeze" },
+                      { label: "Flash Sale", href: "/studio?type=bonanza" },
+                      { label: "RSVP", href: "/studio?type=event" },
+                    ].map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className="font-medium text-foreground underline-offset-4 hover:text-brand hover:underline"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>

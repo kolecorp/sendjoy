@@ -70,10 +70,10 @@ const OUTCOME_TABS: { type: ExperienceType; icon: typeof Mail01Icon }[] = [
 ];
 
 const ACCENT_OPTIONS: { value: ExperienceAccent; label: string; swatch: string }[] = [
+  { value: "spectrum", label: "Spectrum", swatch: "bg-brand-gradient" },
   { value: "obsidian", label: "Obsidian", swatch: "bg-zinc-900 dark:bg-zinc-100" },
-  { value: "platinum", label: "Platinum", swatch: "bg-zinc-400" },
-  { value: "sage", label: "Sage Stone", swatch: "bg-stone-500" },
-  { value: "sand", label: "Warm Sand", swatch: "bg-stone-300" },
+  { value: "sunset", label: "Sunset Peach", swatch: "bg-brand-peach" },
+  { value: "orchid", label: "Orchid Violet", swatch: "bg-brand-violet" },
 ];
 
 const ANIMATION_OPTIONS: { value: RevealAnimation; label: string }[] = [
@@ -206,15 +206,15 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
 
   const handleStartFromScratch = () => {
     setBuildMode("scratch");
-    setConfig((prev) => ({
+    setConfig({
       ...STARTER_EXPERIENCES[activeType],
       templateId: "",
       title: `Untitled ${EXPERIENCE_TYPE_META[activeType].shortLabel}`,
       subtitle: "Write a focused description for your recipient.",
       message: "Craft your personal message or offer details here.",
-      accent: "obsidian",
+      accent: "spectrum",
       animation: "fade",
-    }));
+    });
   };
 
   const handleGenerateAiDraft = () => {
@@ -297,68 +297,78 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
 
   return (
     <div className="mx-auto w-[92%] py-10 sm:py-14 lg:w-[75%]">
-      {/* === CALM SINGLE-ROW HEADER + OUTCOME SWITCHER === */}
-      <div className="flex flex-col justify-between gap-6 border-b border-border/70 pb-8 lg:flex-row lg:items-center">
-        <div className="space-y-1.5">
-          <div className="flex items-center gap-3">
-            <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Studio
-            </h1>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1 font-mono text-[0.7rem] text-muted-foreground">
-              <span
-                className={cn(
-                  "size-1.5 rounded-full",
-                  saveState === "saved" ? "bg-joy-emerald" : "bg-foreground"
-                )}
-                aria-hidden="true"
-              />
-              {saveState === "saved" ? "Saved" : "Saving"}
-            </span>
-          </div>
-          <p className="text-sm text-muted-foreground">
-            {EXPERIENCE_TYPE_META[activeType].description}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-3">
-          <div
-            role="radiogroup"
-            aria-label="Choose experience outcome"
-            className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full bg-secondary/80 p-1"
-          >
-            {OUTCOME_TABS.map(({ type, icon }) => {
-              const selected = activeType === type;
-              return (
-                <button
-                  key={type}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => handleSelectType(type)}
+      {/* === SPECTRUM HEADER STRIP + OUTCOME SWITCHER === */}
+      <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card/85 p-6 shadow-xs backdrop-blur-xl sm:p-8">
+        <div
+          aria-hidden="true"
+          className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-80"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-spectrum-glow pointer-events-none absolute -top-24 right-0 h-56 w-[28rem] rounded-full blur-3xl opacity-75"
+        />
+        <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="space-y-1.5">
+            <div className="flex items-center gap-3">
+              <h1 className="font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+                Experience <span className="text-brand-gradient">Studio</span>
+              </h1>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-secondary/80 px-2.5 py-1 font-mono text-[0.7rem] text-muted-foreground">
+                <span
                   className={cn(
-                    "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all focus-visible:outline-2 focus-visible:outline-ring",
-                    selected
-                      ? "bg-card text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
+                    "size-1.5 rounded-full",
+                    saveState === "saved" ? "bg-joy-emerald" : "bg-brand"
                   )}
-                >
-                  <HugeiconsIcon icon={icon} className="size-3.5" aria-hidden="true" />
-                  <span>{EXPERIENCE_TYPE_META[type].shortLabel}</span>
-                </button>
-              );
-            })}
+                  aria-hidden="true"
+                />
+                {saveState === "saved" ? "Saved" : "Saving"}
+              </span>
+            </div>
+            <p className="text-sm text-muted-foreground">
+              {EXPERIENCE_TYPE_META[activeType].description}
+            </p>
           </div>
 
-          <Button
-            type="button"
-            variant="default"
-            size="default"
-            onClick={() => setPublishOpen(true)}
-            className="rounded-full px-5 font-semibold"
-          >
-            <HugeiconsIcon icon={Share08Icon} className="size-3.5" aria-hidden="true" />
-            <span>Publish</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="radiogroup"
+              aria-label="Choose experience outcome"
+              className="inline-flex max-w-full flex-wrap items-center gap-1 rounded-full border border-border/70 bg-secondary/80 p-1"
+            >
+              {OUTCOME_TABS.map(({ type, icon }) => {
+                const selected = activeType === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => handleSelectType(type)}
+                    className={cn(
+                      "inline-flex min-h-8 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
+                      selected
+                        ? "bg-brand text-brand-foreground shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    <HugeiconsIcon icon={icon} className="size-3.5" aria-hidden="true" />
+                    <span>{EXPERIENCE_TYPE_META[type].shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <Button
+              type="button"
+              variant="brand"
+              size="default"
+              onClick={() => setPublishOpen(true)}
+              className="rounded-full px-5 font-semibold"
+            >
+              <HugeiconsIcon icon={Share08Icon} className="size-3.5" aria-hidden="true" />
+              <span>Publish</span>
+            </Button>
+          </div>
         </div>
       </div>
 
@@ -380,8 +390,8 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
                 buildMode === "templates"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/75 text-foreground hover:bg-secondary"
+                  ? "bg-brand text-brand-foreground shadow-xs"
+                  : "border border-border/70 bg-card text-foreground hover:border-brand/30"
               )}
             >
               <span>Templates</span>
@@ -395,8 +405,8 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
                 buildMode === "custom"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/75 text-foreground hover:bg-secondary"
+                  ? "bg-brand text-brand-foreground shadow-xs"
+                  : "border border-border/70 bg-card text-foreground hover:border-brand/30"
               )}
             >
               <HugeiconsIcon icon={PaintBrush01Icon} className="size-3.5" aria-hidden="true" />
@@ -411,8 +421,8 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
                 buildMode === "scratch"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/75 text-foreground hover:bg-secondary"
+                  ? "bg-brand text-brand-foreground shadow-xs"
+                  : "border border-border/70 bg-card text-foreground hover:border-brand/30"
               )}
             >
               <span>From Scratch</span>
@@ -426,8 +436,8 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all focus-visible:outline-2 focus-visible:outline-ring",
                 buildMode === "ai"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary/75 text-foreground hover:bg-secondary"
+                  ? "bg-brand text-brand-foreground shadow-xs"
+                  : "border border-border/70 bg-card text-foreground hover:border-brand/30"
               )}
             >
               <HugeiconsIcon icon={MagicWand01Icon} className="size-3.5" aria-hidden="true" />
@@ -626,13 +636,13 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
 
           {/* === MODE: AI ASSIST === */}
           {buildMode === "ai" && (
-            <div className="space-y-4 rounded-2xl bg-secondary/50 p-6">
+            <div className="space-y-4 rounded-2xl border border-brand/20 bg-brand-soft/45 p-6">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-foreground">
-                  <HugeiconsIcon icon={MagicWand01Icon} className="size-4" />
+                  <HugeiconsIcon icon={MagicWand01Icon} className="size-4 text-brand" />
                   <span>AI Copy Assistant</span>
                 </span>
-                <Badge variant="outline" className="font-mono text-[0.65rem]">
+                <Badge variant="violet" className="font-mono text-[0.65rem]">
                   Requires approval
                 </Badge>
               </div>
@@ -658,7 +668,7 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
                   />
                 </div>
               </div>
-              <div className="rounded-xl bg-card p-4 text-xs leading-relaxed text-foreground">
+              <div className="rounded-xl border border-border/70 bg-card p-4 text-xs leading-relaxed text-foreground">
                 {aiDraft}
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -675,7 +685,7 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
                 <Button
                   type="button"
                   size="sm"
-                  variant="default"
+                  variant="brand"
                   onClick={handleApplyAiDraft}
                   className="rounded-full font-semibold"
                 >
@@ -1103,9 +1113,9 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
             <Button
               type="button"
               size="xl"
-              variant="default"
+              variant="brand"
               onClick={() => setPublishOpen(true)}
-              className="w-full rounded-2xl font-semibold shadow-sm"
+              className="w-full rounded-2xl font-semibold"
             >
               <HugeiconsIcon icon={SparklesIcon} className="size-4" aria-hidden="true" />
               <span>Publish {EXPERIENCE_TYPE_META[activeType].shortLabel}</span>
@@ -1183,7 +1193,7 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
           <div className="relative py-2">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-x-8 -top-6 bottom-6 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.5_0_0/0.06),transparent_70%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,oklch(1_0_0/0.06),transparent_70%)]"
+              className="bg-spectrum-glow pointer-events-none absolute -inset-x-8 -top-6 bottom-6 rounded-full blur-3xl opacity-80"
             />
             <ExperiencePreview
               key={`${activeType}-${previewReplayKey}`}
@@ -1260,18 +1270,19 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
           {actionNotice && (
             <p
               role="status"
-              className="rounded-2xl bg-secondary px-4 py-2.5 text-xs font-medium text-foreground"
+              className="flex items-center gap-2 rounded-2xl border border-brand/25 bg-brand-soft/60 px-4 py-2.5 text-xs font-medium text-foreground"
             >
-              {actionNotice}
+              <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-brand" aria-hidden="true" />
+              <span>{actionNotice}</span>
             </p>
           )}
 
           {showProTip && (
-            <div className="flex items-start justify-between gap-3 rounded-2xl bg-secondary/50 px-4 py-3.5">
+            <div className="flex items-start justify-between gap-3 rounded-2xl border border-brand/20 bg-brand-soft/45 px-4 py-3.5">
               <div className="flex items-start gap-3">
                 <HugeiconsIcon
                   icon={BulbIcon}
-                  className="mt-0.5 size-4 shrink-0 text-foreground"
+                  className="mt-0.5 size-4 shrink-0 text-brand"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-muted-foreground">
@@ -1378,7 +1389,7 @@ function StudioWorkspaceInner({ initialType }: { initialType: ExperienceType }) 
             <Link
               href={`/e/${starterSlug}`}
               className={cn(
-                buttonVariants({ variant: "default", size: "default" }),
+                buttonVariants({ variant: "brand", size: "default" }),
                 "w-full rounded-full font-semibold sm:w-auto"
               )}
             >

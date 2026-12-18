@@ -43,16 +43,24 @@ export default function SignInPage() {
       <main className="relative flex flex-1 items-center justify-center overflow-hidden px-4 py-16 sm:px-6">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-28 left-1/2 h-80 w-[48rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,oklch(0.5_0_0/0.06),transparent_68%)] blur-2xl dark:bg-[radial-gradient(ellipse_at_center,oklch(1_0_0/0.06),transparent_68%)]"
+          className="bg-spectrum-glow pointer-events-none absolute -top-24 left-1/2 h-96 w-[56rem] -translate-x-1/2 rounded-full blur-3xl opacity-85"
+        />
+        <div
+          aria-hidden="true"
+          className="bg-grid-hairline pointer-events-none absolute inset-x-0 top-0 h-[32rem] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_20%,#000_25%,transparent_80%)]"
         />
         <div
           aria-hidden="true"
           className="bg-noise pointer-events-none absolute inset-0 opacity-[0.03] dark:opacity-[0.05]"
         />
 
-        <div className="relative z-10 w-full max-w-md rounded-3xl border border-border/80 bg-card/85 p-7 shadow-sm backdrop-blur-xl sm:p-9">
-          <div className="space-y-2 text-center">
-            <span className="mx-auto inline-flex size-10 items-center justify-center rounded-2xl border border-brand/25 bg-brand-soft text-brand-soft-foreground">
+        <div className="relative z-10 w-full max-w-md overflow-hidden rounded-3xl border border-border/85 bg-card/90 p-7 shadow-xl backdrop-blur-xl sm:p-9">
+          <div
+            aria-hidden="true"
+            className="bg-brand-gradient pointer-events-none absolute inset-x-0 top-0 h-1"
+          />
+          <div className="space-y-2.5 text-center">
+            <span className="bg-brand-gradient mx-auto inline-flex size-11 items-center justify-center rounded-2xl text-white shadow-sm">
               <HugeiconsIcon icon={SparklesIcon} className="size-5" aria-hidden="true" />
             </span>
             <h1 className="font-heading text-2xl font-bold tracking-tight sm:text-3xl">

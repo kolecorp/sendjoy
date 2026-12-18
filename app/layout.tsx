@@ -63,7 +63,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-dvh flex flex-col bg-background text-foreground font-sans selection:bg-brand-soft selection:text-brand-soft-foreground">
+      <body className="relative isolate min-h-dvh flex flex-col bg-background text-foreground font-sans selection:bg-brand-soft selection:text-brand-soft-foreground">
+        <div
+          aria-hidden="true"
+          className="dark-atmosphere pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div className="bg-dark-blur absolute -top-40 -left-32 h-[38rem] w-[72rem] rounded-full blur-3xl opacity-55" />
+          <div className="bg-dark-blur absolute -bottom-48 -right-32 h-[34rem] w-[60rem] rounded-full blur-3xl opacity-45" />
+          <div className="bg-noise absolute inset-0 opacity-[0.09] mix-blend-overlay" />
+        </div>
         <TooltipProvider>{children}</TooltipProvider>
       </body>
     </html>

@@ -126,7 +126,7 @@ export function SiteHeader() {
       className={cn(
         "site-header sticky top-0 z-40 w-full transition-[background-color,backdrop-filter,border-color] duration-200",
         scrolled
-          ? "border-b border-border/50 bg-background/72 backdrop-blur-xl"
+          ? "border-b border-border/65 bg-background/80 backdrop-blur-xl shadow-[0_1px_0_0_rgb(216_27_122/0.06)]"
           : "border-b border-transparent bg-transparent",
         isWide && "is-wide"
       )}
@@ -224,7 +224,7 @@ export function SiteHeader() {
                 href="/studio"
                 onClick={closePopover}
                 className={cn(
-                  buttonVariants({ variant: "default", size: "sm" }),
+                  buttonVariants({ variant: "brand", size: "sm" }),
                   "w-full rounded-full px-4 font-semibold"
                 )}
               >

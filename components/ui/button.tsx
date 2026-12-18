@@ -7,12 +7,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        brand: "bg-brand text-brand-foreground hover:bg-brand/90",
+        default:
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+        brand:
+          "bg-brand text-brand-foreground shadow-xs hover:bg-brand/90",
+        ink:
+          "bg-foreground text-background hover:bg-foreground/90",
         outline:
-          "border-border bg-card/80 text-foreground hover:bg-secondary/80 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-card/50",
+          "border-border bg-card/85 text-foreground hover:border-brand/35 hover:bg-secondary/80 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:bg-card/55",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--secondary),var(--foreground)_6%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklab,var(--secondary),var(--brand)_8%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:
           "hover:bg-secondary/80 hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         destructive:
